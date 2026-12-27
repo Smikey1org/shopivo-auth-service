@@ -13,3 +13,6 @@ docker run -dit \
   -p 5001:5001 \
   auth-service:latest
 
+
+To run the project:
+npm run dev

@@ -14,6 +14,7 @@ dist/
 build/
 generated/
 request/
+db_setup.txt
 
 # ================================
 # Test / coverage output

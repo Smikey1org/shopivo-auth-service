@@ -1,9 +1,12 @@
 # =========================
 # Stage 1: Build
 # =========================
-FROM node:26-alpine3.24 AS builder
+FROM node:26-alpine3.25 AS builder
 
 WORKDIR /myapp
+
+# Update Alpine OS packages
+RUN apk update && apk upgrade --no-cache
 
 COPY package*.json ./
 
@@ -21,11 +24,14 @@ RUN npm run build
 # =========================
 # Stage 2: Runtime
 # =========================
-FROM node:26-alpine3.24 AS runner
+FROM node:26-alpine3.25 AS runner
 
 WORKDIR /auth-service
 
 ENV NODE_ENV=production
+
+# Update Alpine OS packages
+RUN apk update && apk upgrade --no-cache
 
 COPY package*.json ./
 
@@ -34,8 +40,6 @@ RUN npm ci --omit=dev --omit=optional && rm -rf /usr/local/lib/node_modules/npm
 COPY --from=builder --chown=node:node /myapp/dist ./dist
 COPY --from=builder --chown=node:node /myapp/prisma ./prisma
 COPY --from=builder --chown=node:node /myapp/prisma.config.ts ./prisma.config.ts
-
-RUN chown -R node:node /auth-service
 
 USER node
 

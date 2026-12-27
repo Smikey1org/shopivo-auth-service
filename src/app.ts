@@ -36,8 +36,8 @@ const userController = new UserController(
 app.get("/", (_req, res) => {
   res.json({
     status: "ok",
-    message: "Welcome to Auth API",
-    service: "auth",
+    service: "shopivo-auth-service",
+    message: "Welcome to Shopivo Auth API",
     database: "Postgres SQL",
     language: "TypeScript",
     framework: "Express",
@@ -46,8 +46,8 @@ app.get("/", (_req, res) => {
 
 app.get("/health", (_req, res) => {
   res.json({
-    service: "auth-service",
     status: "ok",
+    service: "shopivo-auth-service",
   });
 });
 

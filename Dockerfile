@@ -10,10 +10,10 @@ RUN apk update && apk upgrade --no-cache
 
 COPY package*.json ./
 
+RUN npm ci
+
 # Allow required dependency installation scripts
 RUN npm install-scripts approve @prisma/engines prisma esbuild
-
-RUN npm ci
 
 COPY prisma.config.ts ./
 COPY tsconfig.json ./

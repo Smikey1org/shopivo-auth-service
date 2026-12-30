@@ -1,0 +1,20 @@
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shopivo-auth-service
+  description: Shopivo Authentication 
+  links:
+    - title: Auth API
+      url: http://auth.shopivo.online
+  annotations:
+    github.com/project-slug: Smikey1org/shopivo-auth-service
+    backstage.io/techdocs-ref: dir:.
+spec:
+  # Allowed: service, website, library
+  type: service
+
+  owner: shopivo-auth-team
+
+  # Allowed: experimental, production, deprecated
+  lifecycle: experimental

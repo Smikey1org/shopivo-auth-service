@@ -1,9 +1,8 @@
-
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: shopivo-auth-service
-  description: Shopivo Authentication 
+  description: Auth microservice built with Typescript, Express and PostgreSQL.
   links:
     - title: Auth API
       url: http://auth.shopivo.online

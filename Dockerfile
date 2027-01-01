@@ -1,27 +1,36 @@
 # =========================
+# Stage 0: Native codegen & TS build (runs on host arch, not QEMU)
+# =========================
+FROM --platform=$BUILDPLATFORM node:26-alpine3.25 AS codegen
+
+WORKDIR /myapp
+
+COPY package*.json ./
+RUN npm ci
+
+COPY prisma.config.ts tsconfig.json ./
+COPY prisma/ ./prisma/
+COPY src/ ./src/
+
+RUN npm run prisma:generate && npm run build
+
+# =========================
 # Stage 1: Build
 # =========================
 FROM node:26-alpine3.25 AS builder
 
 WORKDIR /myapp
 
-# Update Alpine OS packages
 RUN apk update && apk upgrade --no-cache
 
 COPY package*.json ./
-
 RUN npm ci
 
-# Allow required dependency installation scripts
-RUN npm install-scripts approve @prisma/engines prisma esbuild
-
-COPY prisma.config.ts ./
-COPY tsconfig.json ./
+COPY prisma.config.ts tsconfig.json ./
 COPY prisma/ ./prisma/
+COPY --from=codegen /myapp/src/generated/prisma ./src/generated/prisma
 COPY src/ ./src/
-
-RUN npm run prisma:generate
-RUN npm run build
+COPY --from=codegen /myapp/dist ./dist
 
 
 # =========================
